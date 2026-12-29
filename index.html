@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'">
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Thẻ Visa"><meta name="theme-color" content="#12386b">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><title>Quản Lý Thẻ Visa</title>
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#14243a;--mut:#5b6b7f;--line:#d9e0e8;--navy:#12386b;--navy2:#1c4e92;--soft:#e8eff8;--ok:#1c7a4a;--okb:#e3f4ea;--warn:#9a5b00;--warnb:#fff1d8;--bad:#b3261e;--badb:#fde8e6}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-y:scroll}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 14px;white-space:nowrap}
+button:hover{border-color:var(--navy2);color:var(--navy2)}
+:focus-visible{outline:3px solid #7fb0ee;outline-offset:1px}
+.pri{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}.pri:hover{background:var(--navy2);color:#fff}
+.lnk{border:0;background:none;padding:4px 7px;color:var(--navy2)}.lnk:hover{text-decoration:underline}.del{color:var(--bad)}.del:hover{color:var(--bad)}
+input,select{border:1px solid #b9c4d1;border-radius:7px;padding:8px 10px;background:#fff;width:100%;min-width:0}
+header{background:var(--navy);padding:10px 22px 0;display:flex;align-items:flex-end;gap:4px;position:sticky;top:0;z-index:5}
+header .tabs{display:flex;gap:4px;overflow-x:auto;flex:1}
+.tab{border:0;border-radius:9px 9px 0 0;background:#2a558c;color:#e4edf8;padding:10px 20px;font-weight:600;font-size:16px}
+.tab:hover{color:#fff;background:#34639f}.tab.on{background:var(--bg);color:var(--ink)}
+.tab .dot{display:inline-block;margin-left:9px;padding:0 8px;border-radius:9px;font-size:13px;background:var(--warnb);color:var(--warn)}.tab .dot.bad{background:var(--badb);color:var(--bad)}
+.add{background:none;border:0;color:#e4edf8;padding:10px 14px}.add:hover{color:#fff;text-decoration:underline}
+main{max-width:1240px;margin:0 auto;padding:18px 22px 40px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:11px}
+.top{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+.hero{padding:20px 24px}.hero h2,.now h2{margin:0;font-size:15px;font-weight:600;color:var(--mut)}
+.big{font-size:44px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:4px 0 6px}
+.mid{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:4px 0 6px}
+.chip{display:inline-block;border-radius:6px;padding:2px 9px;font-size:14px;font-weight:600;white-space:nowrap}
+.ok{background:var(--okb);color:var(--ok)}.warn{background:var(--warnb);color:var(--warn)}.bad{background:var(--badb);color:var(--bad)}.neu{background:var(--soft);color:var(--navy2)}
+.sum{margin:12px 0 16px;color:var(--mut)}.sum b{color:var(--ink);font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.now{padding:20px 24px}
+.bar{height:7px;border-radius:4px;background:var(--soft);margin:12px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--navy2)}
+.ends{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0}
+.stats div{padding:12px 24px;border-left:1px solid var(--line)}.stats div:first-child{border:0}
+.stats span{display:block;color:var(--mut);font-size:14px}.stats b{font-size:19px}
+.entry{padding:16px 24px}.entry form{display:grid;grid-template-columns:140px 1fr 190px auto auto;gap:10px;align-items:end}
+label{font-size:14px;color:var(--mut);display:block}label input,label select{margin-top:3px;color:var(--ink);font-size:15px}
+.chk{display:flex;align-items:center;gap:7px;padding-bottom:9px;white-space:nowrap}.chk input{width:17px;height:17px;margin:0}
+.hint{margin-top:9px;color:var(--mut);font-size:14px;min-height:20px}.hint b{color:var(--ink)}
+.seg{display:flex;gap:22px;margin:20px 2px 0;border-bottom:1px solid #c6d0db;align-items:flex-end}
+.seg button{border:0;background:none;border-radius:0;padding:8px 2px;color:var(--mut);font-weight:600;font-size:16px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.seg button.on{color:var(--navy);border-color:var(--navy)}
+.panel{margin-top:14px;overflow:hidden}.tools{display:flex;gap:10px;align-items:center;padding:12px 16px 12px 24px;border-bottom:1px solid var(--line)}.tools select{width:auto}.tools .sp{flex:1}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th{font-weight:600;font-size:14px;color:var(--mut);text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid #edf1f5;vertical-align:middle}tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{padding-left:24px}.r{text-align:right;white-space:nowrap}.nw{white-space:nowrap}td.act{text-align:right;white-space:nowrap}
+.dim td{color:var(--mut)}.sub{font-size:13.5px;color:var(--mut)}.neg{color:var(--ok)}
+.empty{padding:34px 24px;text-align:center;color:var(--mut)}
+footer{color:var(--mut);font-size:13.5px;margin-top:18px;text-align:center}
+dialog{border:0;border-radius:12px;padding:22px 24px;width:min(480px,94vw);color:var(--ink);box-shadow:0 20px 60px #0b1c3a55}dialog::backdrop{background:#0b1c3a77}
+dialog h3{margin:0 0 6px;font-size:19px}dialog p{margin:0 0 12px;color:var(--mut)}dialog label{margin-top:11px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.foot{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}.foot .l{margin-right:auto}
+.err{color:var(--bad);margin-top:10px;min-height:0}
+.list{margin:0 0 6px}.list div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #edf1f5;gap:10px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+.login{max-width:360px;margin:16vh auto 0;padding:28px 30px}.login h1{font-size:22px;margin:0 0 4px}.login p{margin:0 0 16px;color:var(--mut)}.login .pri{width:100%;margin-top:14px;padding:10px}
+body.locked header{display:none}
+.mz{display:flex;gap:6px}.mz input{flex:1}.z3{margin-top:3px;padding:7px 12px}.add.sbad{color:#ffc9c4}
+.mon{display:flex;align-items:center;gap:10px;margin-bottom:14px}.mon h1{font-size:24px;margin:0;min-width:190px;text-align:center}.mon .sp{flex:1}
+.fx td{padding-top:7px;padding-bottom:7px}.fx input[type=checkbox]{width:20px;height:20px;display:block}.fx .m{width:150px;text-align:right}.fx tr.paid td{background:#f4faf6}.fx .n{min-width:180px}
+@media(max-width:900px){.top{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.entry form{grid-template-columns:130px 1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><link rel="stylesheet" href="mobile.css"></head><body>
+<header><div class="tabs" id="tabs" role="tablist"></div><button class="add" id="addcard">+ Thêm thẻ</button><button class="add" id="sync">Đồng bộ</button><button class="add" id="lock">Khóa</button></header>
+<main id="main"></main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script src="core.js"></script><script>
+const MOB=!!window.LOCAL, token=location.hash.slice(1), $=s=>document.querySelector(s);
+let S,cur=0,view='rows',txCycle='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=n=>String(Math.abs(n)).replace(/\B(?=(\d{3})+$)/g,'.');
+const vnd=n=>(n<0?'−':'')+num(n)+' đ';
+const dm=s=>s.slice(8)+'/'+s.slice(5,7), dmy=s=>dm(s)+'/'+s.slice(0,4);
+const prev=s=>new Date(Date.parse(s)-864e5).toISOString().slice(0,10);
+const C=()=>S.cards[cur], rowOf=c=>C().rows.find(r=>r.cycle===c);
+
+// "28", "28/12", "28/12/2026" -> 2026-12-28
+const fDate=s=>MOB?s:dmy(s), dType=MOB?'type="date"':'';
+function pDate(s){
+  if(MOB)return /^\d{4}-\d\d-\d\d$/.test(s)?s:null;
+  const m=s.trim().split(/[\/\-. ]+/).filter(Boolean).map(Number), t=S.today.split('-').map(Number);
+  if(!m.length||m.length>3||m.some(x=>!Number.isInteger(x)))return null;
+  let [d,mo=t[1],y=t[0]]=m; if(y<100)y+=2000;
+  if(m.length===2){ // nhập 28/12 vào tháng 1 thì hiểu là năm ngoái
+    const diff=(Date.UTC(y,mo-1,d)-Date.UTC(t[0],t[1]-1,t[2]))/864e5; if(diff>180)y--; }
+  const x=new Date(Date.UTC(y,mo-1,d));
+  return x.getUTCMonth()===mo-1&&x.getUTCDate()===d&&y>=2000&&y<=2100?x.toISOString().slice(0,10):null;
+}
+const MP=MOB?'inputmode="numeric" placeholder="350.000"':'placeholder="350k hoặc 1tr5"', MZ=MOB?'<button type="button" class="z3" data-a="z3" aria-label="Thêm ba số 0">000</button>':'';
+// "150k" = 150.000 · "1,5tr" = 1.500.000 · "2tr350" = 2.350.000 · "1.250.000"
+function pMoney(s){
+  s=s.toLowerCase().replace(/[\sđ₫]/g,'');
+  let m=s.match(/^(\d+(?:[.,]\d+)?)(k|tr|m)(\d{1,3})?$/);
+  if(m){ if(m[3]&&(m[2]==='k'||/[.,]/.test(m[1])))return 0;
+    return Math.round(parseFloat(m[1].replace(',','.'))*(m[2]==='k'?1e3:1e6))+(m[3]?+m[3].padEnd(3,'0')*1e3:0); }
+  return /^\d+$/.test(s)||/^\d{1,3}([.,]\d{3})+$/.test(s)?+s.replace(/[.,]/g,''):0;
+}
+document.addEventListener('focusout',e=>{const i=e.target;
+  if(i.dataset.t==='money'){const n=pMoney(i.value);if(n)i.value=num(n)}
+  if(i.dataset.t==='date'){const d=pDate(i.value);if(d)i.value=fDate(d)}});
+document.addEventListener('input',e=>{const i=e.target;
+  if(i.dataset.t==='money'&&/^[\d.]+$/.test(i.value)&&i.selectionStart===i.value.length){const v=i.value.replace(/\./g,'');i.value=v&&num(+v)}});
+
+async function raw(a,body){
+  if(MOB)return LOCAL(a,body||{});
+  const r=await fetch('/api/'+a,{method:body?'POST':'GET',headers:{'X-Token':token},body:body&&JSON.stringify(body)});
+  const j=await r.json(); if(!r.ok)throw Error(j.error); return j;
+}
+async function api(a,body,quiet){
+  const j=await raw(a,body); if(j.locked){S=null;return login(j.fresh)} document.body.classList.remove('locked'); S=j; if(cur>=S.cards.length)cur=0; quiet?fxSum():draw();
+}
+const send=(a,b)=>api(a,{card:C().id,...b});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+
+function left(r){return r.status==='overdue'?`<span class="chip bad">Quá hạn ${-r.daysLeft} ngày</span>`:
+  r.daysLeft===0?'<span class="chip bad">Hôm nay là hạn chót</span>':`<span class="chip ${r.daysLeft<=7?'warn':'neu'}">Còn ${r.daysLeft} ngày</span>`}
+const ST={paid:['ok','Đã đóng đủ'],overdue:['bad','Quá hạn'],due:['warn','Chờ đóng'],open:['neu','Đang cà'],future:['','Sắp tới']};
+function sumLine(r){
+  const p=[];
+  if(r.bank!==null)p.push(`Theo sao kê ngân hàng <b>${vnd(r.bank)}</b> (tool tính ${vnd(r.computed)})`);
+  else p.push(`Chi tiêu <b>${vnd(r.spend)}</b> + trả góp <b>${vnd(r.inst)}</b>`);
+  if(r.credit)p.push(`dư kỳ trước <b>−${vnd(r.credit)}</b>`);
+  if(r.paid)p.push(`đã đóng <b>${vnd(r.paid)}</b>`);
+  return p.join(', ');
+}
+function draw(){
+  const hadFocus=document.activeElement&&document.activeElement.id;
+  const keep=$('#qd')&&[$('#qd').value,$('#qn').value,$('#qa').value,$('#qr').checked];
+  $('#tabs').innerHTML=S.cards.map((c,i)=>{const od=c.rows.some(r=>r.status==='overdue'),n=c.rows.find(r=>r.status==='due'&&r.remain>0);
+    const b=od?'<span class="dot bad">Quá hạn</span>':n&&n.daysLeft<=7?`<span class="dot">Còn ${n.daysLeft} ngày</span>`:'';
+    return `<button class="tab ${i===cur?'on':''}" role="tab" aria-selected="${i===cur}" data-a="tab" data-i="${i}">${esc(c.name)}${b}</button>`}).join('')+fxTab();
+  syncBtn();
+  if(cur==='fixed')return drawFixed(hadFocus),lab();
+  const c=C(),n=rowOf(c.next),o=rowOf(c.open),same=n===o;
+  const pv=c.rows[c.rows.indexOf(o)-1],fresh=same&&pv.daysLeft>=0&&!pv.total&&!pv.paid;
+  const more=c.rows.filter(r=>(r.status==='due'||r.status==='overdue')&&r!==n&&r.remain>0);
+  const span=(Date.parse(o.close)-Date.parse(o.from))/864e5+1,gone=(Date.parse(S.today)-Date.parse(o.from))/864e5+1;
+  const next=c.rows.find(r=>r.cycle>o.cycle);
+  $('#main').innerHTML=`
+<div class="top">
+ <section class="box hero">
+  <h2>${same?'Không còn kỳ nào chờ đóng. Kỳ tới, hạn chót':'Phải đóng, hạn chót'} ${dmy(n.due)}</h2>
+  <div class="big">${vnd(n.remain)}</div>${left(n)}
+  ${more.length?`<span class="chip bad">Còn ${more.length} kỳ khác chưa đóng: ${vnd(more.reduce((a,r)=>a+r.remain,0))}</span>`:''}
+  <div class="sum">Sao kê ${dmy(n.close)}. ${sumLine(n)}.</div>
+  <div class="acts">${fresh?`<button class="pri" data-a="bank" data-c="${pv.cycle}">Nhập số sao kê ${dm(pv.close)}, đóng ${dm(pv.due)}</button>`:''}${same&&n.remain>0?`<button data-a="pay" data-c="${n.cycle}">Đóng trước hạn</button>`:n.remain>0?`<button class="pri" data-a="payfull" data-c="${n.cycle}">Đã đóng đủ</button><button data-a="pay" data-c="${n.cycle}">Đóng một phần</button>`:''}
+  ${same?'':`<button data-a="bank" data-c="${n.cycle}">Nhập số sao kê ngân hàng</button>`}</div>
+ </section>
+ <section class="box now">
+  <h2>Kỳ đang cà, đóng ngày ${dmy(o.due)}</h2>
+  <div class="mid">${vnd(o.remain)}</div>
+  <div class="sum" style="margin:0">${sumLine(o)}</div>
+  <div class="bar"><i style="width:${Math.min(100,gone/span*100)}%"></i></div>
+  <div class="ends"><span>Từ ${dm(o.from)}</span><span>Chốt sao kê ${dm(o.close)}</span></div>
+  ${next&&next.inst?`<div class="sub" style="margin-top:10px">Kỳ sau nữa (hạn ${dmy(next.due)}) đã có sẵn ${vnd(next.inst)} trả góp.</div>`:''}
+ </section>
+</div>
+<section class="box stats">
+ <div><span>Tổng nợ (gồm trả góp còn lại)</span><b>${vnd(c.debt)}</b></div>
+ <div><span>Đã cà năm ${S.today.slice(0,4)}</span><b>${vnd(c.spendYear)}</b></div>
+ <div><span>Đã cà từ trước tới nay</span><b>${vnd(c.spendAll)}</b></div>
+ <div><span>Hạn mức còn lại</span>${c.limit?`<b>${vnd(c.limit-c.debt)}</b>`:'<button class="lnk" style="padding:3px 0" data-a="card">Nhập hạn mức thẻ</button>'}</div>
+</section>
+<section class="box entry"><form id="quick">
+ <label>Ngày cà<input id="qd" ${dType} data-t="date" value="${fDate(S.today)}" autocomplete="off"></label>
+ <label>Nội dung<input id="qn" placeholder="Siêu thị, đổ xăng…" autocomplete="off" maxlength="200"></label>
+ <label class="qm">Số tiền<span class="mz"><input id="qa" data-t="money" ${MP} autocomplete="off">${MZ}</span></label>
+ <label class="chk"><input type="checkbox" id="qr">Hoàn tiền</label>
+ <button class="pri">Ghi vào</button></form><div class="hint" id="qh"></div></section>
+<nav class="seg">${[['rows','Các kỳ đóng tiền'],['tx','Chi tiêu'],['inst','Trả góp']].map(([k,t])=>`<button class="${view===k?'on':''}" data-a="view" data-v="${k}">${t}</button>`).join('')}
+ <span style="flex:1"></span><button data-a="card" style="font-weight:400;font-size:15px">Cài đặt thẻ</button></nav>
+<section class="box panel">${{tx:vTx,inst:vInst,rows:vRows}[view]()}</section>
+<footer>${esc(c.name)}: sao kê ngày ${c.statementDay}, hạn đóng ngày ${c.dueDay}${c.dueDay<c.statementDay?' tháng sau':''}. Quản Lý Thẻ Visa v1.5 by Duy Anh <button class="lnk" data-a="pass">Đổi mật khẩu</button></footer>`;
+  if(keep){[$('#qd').value,$('#qn').value,$('#qa').value,$('#qr').checked]=keep}
+  lab(); hint(); if(hadFocus&&$('#'+hadFocus))$('#'+hadFocus).focus();
+}
+function vTx(){
+  const c=C(),cs=[...new Set(c.txs.map(t=>t.cycle))].sort().reverse(); if(!cs.includes(txCycle))txCycle='';
+  const l=c.txs.filter(t=>!txCycle||t.cycle===txCycle);
+  return `<div class="tools"><select id="fc" aria-label="Lọc theo kỳ"><option value="">Tất cả các kỳ</option>${cs.map(x=>`<option value="${x}" ${x===txCycle?'selected':''}>Hạn đóng ${dmy(rowOf(x).due)}</option>`).join('')}</select><span class="sp"></span><span>${l.length} khoản, tổng <b>${vnd(l.reduce((a,t)=>a+t.amount,0))}</b></span></div>`+
+  (l.length?`<div class="wrap"><table><tr><th>Ngày cà</th><th>Nội dung</th><th class="r">Số tiền</th><th>Đóng ngày</th><th></th></tr>${l.map(t=>`<tr><td class="nw">${dmy(t.date)}</td><td>${esc(t.note)}</td><td class="r ${t.amount<0?'neg':''}"><b>${vnd(t.amount)}</b></td><td class="nw">${dmy(t.due)}</td><td class="act"><button class="lnk" data-a="txedit" data-id="${t.id}">Sửa</button><button class="lnk del" data-a="txdel" data-id="${t.id}">Xóa</button></td></tr>`).join('')}</table></div>`:'<div class="empty">Chưa có khoản nào. Ghi khoản đầu tiên ở ô phía trên.</div>');
+}
+function vInst(){
+  const l=C().insts,on=l.filter(i=>i.left);
+  return `<div class="tools"><button class="pri" data-a="instadd">Thêm món trả góp</button><span class="sp"></span><span>${on.length} món đang góp, còn phải trả <b>${vnd(on.reduce((a,i)=>a+i.leftSum,0))}</b></span></div>`+
+  (l.length?`<div class="wrap"><table><tr><th>Món</th><th class="r">Mỗi tháng</th><th>Kỳ đang đóng</th><th>Còn lại</th><th class="r">Còn phải trả</th><th>Đóng lần cuối</th><th></th></tr>${l.map(i=>`<tr class="${i.left?'':'dim'}"><td>${esc(i.name)}</td><td class="r"><b>${vnd(i.monthly)}</b></td><td class="nw">${i.left?`<b>${i.before+i.months-i.left+1}/${i.before+i.months}</b>`:''}</td><td class="nw">${i.left?`${i.left} tháng`:i.settled?'<span class="chip ok">Đã tất toán</span>':'<span class="chip ok">Đã xong</span>'}</td><td class="r">${vnd(i.leftSum)}</td><td class="nw">${dmy(i.lastDue)}</td><td class="act">${i.settle&&!i.settled?`<button class="lnk" data-a="settle" data-id="${i.id}">Tất toán</button>`:''}<button class="lnk" data-a="instedit" data-id="${i.id}">Sửa</button><button class="lnk del" data-a="instdel" data-id="${i.id}">Xóa</button></td></tr>`).join('')}</table></div>`:'<div class="empty">Chưa có món trả góp nào. Nhập một lần, mỗi tháng tool tự cộng vào kỳ đóng và tự trừ số tháng còn lại.</div>');
+}
+function vRows(){
+  const all=C().rows.filter(r=>r.total||r.paid||r.status==='open'),f=all.filter(r=>r.status==='future');
+  const l=[...all.filter(r=>r.status!=='future').reverse(),...f];
+  return `<div class="wrap"><table><tr><th>Hạn đóng</th><th>Cà từ ngày</th><th class="r">Chi tiêu</th><th class="r">Trả góp</th><th class="r">Tổng</th><th class="r">Đã đóng</th><th class="r">Còn phải đóng</th><th>Trạng thái</th><th></th></tr>${l.map(r=>`${r===f[0]?'<tr><th colspan="9" style="padding-top:20px">Các kỳ sắp tới</th></tr>':''}<tr class="${r.status==='future'?'dim':''}"><td class="nw"><b>${dmy(r.due)}</b></td><td class="nw">${dm(r.from)} đến ${dm(prev(r.close))}</td><td class="r">${num(r.spend)}</td><td class="r">${num(r.inst)}</td><td class="r">${(r.total<0?'−':'')+num(r.total)}${r.bank!==null?'<div class="sub">theo ngân hàng</div>':''}</td><td class="r">${num(r.paid)}</td><td class="r"><b>${num(r.remain)}</b></td><td><span class="chip ${ST[r.status][0]}">${ST[r.status][1]}</span></td><td class="act"><button class="lnk" data-a="detail" data-c="${r.cycle}">Chi tiết</button></td></tr>`).join('')}</table></div>`;
+}
+// Tính nhanh hạn đóng của ngày đang nhập (cùng công thức với phần lõi).
+function dueOf(d){const c=C(),r=c.rows.find(r=>d>=r.from&&d<=r.close);if(r)return r.due;
+  let [y,m,x]=d.split('-').map(Number);const L=(y,m)=>new Date(Date.UTC(y,m,0)).getUTCDate(),mk=(y,m,d)=>{y+=Math.floor((m-1)/12);m=(m-1)%12+1;return new Date(Date.UTC(y,m-1,Math.min(d,L(y,m)))).toISOString().slice(0,10)};
+  if(x>Math.min(c.statementDay,L(y,m)))m++; return mk(y,c.dueDay>c.statementDay?m:m+1,c.dueDay)}
+const next1=d=>new Date(Date.parse(d)+864e5).toISOString().slice(0,10), closing=d=>dueOf(d)!==dueOf(next1(d));
+function hint(){const d=pDate($('#qd').value),n=pMoney($('#qa').value);
+  $('#qh').innerHTML=!d?'Ngày chưa đúng. Nhập kiểu 28/12 hoặc 28/12/2026.':`${n?`<b>${vnd($('#qr').checked?-n:n)}</b> `:'Khoản này '}sẽ tính vào hạn đóng <b>${dmy(dueOf(d))}</b>.${closing(d)?` <span class="chip warn">Ngày ${+d.slice(8)} là ngày chốt sao kê, ngân hàng có thể dồn sang hạn ${dmy(dueOf(next1(d)))}</span>`:''}`}
+document.addEventListener('input',e=>{if(e.target.closest('#quick'))hint()});
+document.addEventListener('change',e=>{if(e.target.id==='fc'){txCycle=e.target.value;draw()}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='quick')return;e.preventDefault();
+  const d=pDate($('#qd').value),n=pMoney($('#qa').value);
+  if(!d)return $('#qd').focus(); if(!n){$('#qh').textContent='Nhập số tiền, ví dụ 350k, 1tr5 hoặc 1.250.000.';return $('#qa').focus()}
+  try{await send('tx.save',{date:d,name:$('#qn').value,amount:$('#qr').checked?-n:n});$('#qd').value=fDate(d);$('#qn').value=$('#qa').value='';$('#qr').checked=false;hint();if(!MOB)$('#qn').focus();toast('Đã ghi '+vnd(n)+', đóng ngày '+dmy(dueOf(d)))}catch(x){toast(x.message)}});
+
+function ask(title,body,okText,onOk,danger,extra=''){
+  const d=$('#dlg');d.innerHTML=`<form><h3>${title}</h3>${body}<div class="err" role="alert"></div><div class="foot">${extra}<button type="button" data-a="close">Hủy</button><button class="pri" ${danger?'style="background:var(--bad);border-color:var(--bad)"':''}>${okText}</button></div></form>`;
+  d.querySelector('form').onsubmit=async e=>{e.preventDefault();e.stopPropagation();try{const m=await onOk(e.target.elements);d.close();if(m)toast(m)}catch(x){d.querySelector('.err').textContent=x.message}};
+  if(!d.open)d.showModal();
+}
+const fD=(v,l='Ngày')=>`<label>${l}<input name="d" ${dType} data-t="date" value="${fDate(v)}" autocomplete="off"></label>`;
+const fM=(v,l='Số tiền')=>`<label>${l}<span class="mz"><input name="m" data-t="money" value="${v?num(v):''}" ${MP} autocomplete="off">${MZ}</span></label>`;
+const gD=f=>{const d=pDate(f.d.value);if(!d)throw Error('Ngày chưa đúng, nhập kiểu 28/12/2026.');return d};
+const gM=f=>{const n=pMoney(f.m.value);if(!n)throw Error('Số tiền chưa đúng, nhập kiểu 350k, 1tr5 hoặc 1.250.000.');return n};
+const gI=(f,k,l)=>{const n=Number(f[k].value);if(!Number.isInteger(n)||n<1)throw Error(l+' phải là số nguyên lớn hơn 0.');return n};
+
+function instForm(i){
+  const c=C(),o=rowOf(c.open),pv=c.rows[c.rows.indexOf(o)-1];
+  // Các hạn có thể chọn làm lần đóng đầu: hạn sắp tới và 2 kỳ sau.
+  const list=[],add=(y,d)=>{if(!list.some(x=>x[0]===y))list.push([y,d])};
+  const inc=(s,n)=>{let [y,m]=s.split('-').map(Number);m+=n;y+=Math.floor((m-1)/12);m=((m-1)%12+12)%12+1;return y+'-'+String(m).padStart(2,'0')};
+  if(i)add(i.start,i.firstDue);
+  if(pv&&(i||pv.daysLeft>=0&&!pv.paid))add(pv.cycle,pv.due); add(o.cycle,o.due);
+  add(inc(o.cycle,1),dueOf(new Date(Date.parse(o.close)+864e5).toISOString().slice(0,10)));
+  list.sort((a,b)=>a[0]<b[0]?-1:1);
+  const sel=i?i.start:list[0][0];
+  ask(i?'Sửa món trả góp':'Thêm món trả góp',`<label>Tên món<input name="n" value="${i?esc(i.name):''}" placeholder="iPhone, tủ lạnh…" maxlength="200" autocomplete="off"></label>
+   ${fM(i&&i.monthly,'Mỗi tháng đóng')}<div class="two"><label>Đang là kỳ thứ mấy<input name="c" inputmode="numeric" value="${i?i.before+1:''}" placeholder="2" autocomplete="off"></label><label>Tổng số kỳ<input name="k" inputmode="numeric" value="${i?i.before+i.months:''}" placeholder="6" autocomplete="off"></label></div>
+   <label>Kỳ đó đóng ngày<select name="s">${list.map(([y,d])=>`<option value="${y}" ${y===sel?'selected':''}>${dmy(d)}</option>`).join('')}</select></label>
+   <p style="margin-top:12px" id="ih"></p>`,i?'Lưu':'Thêm',async f=>{
+     if(!f.n.value.trim())throw Error('Chưa nhập tên món.');
+     const a=gM(f),c=gI(f,'c','Kỳ hiện tại'),k=gI(f,'k','Tổng số kỳ');if(c>k)throw Error('Kỳ hiện tại không được lớn hơn tổng số kỳ.');
+     await send('inst.save',{id:i?i.id:0,name:f.n.value,amount:a,months:k-c+1,before:c-1,cycle:f.s.value});view='inst';draw();return 'Đã lưu món trả góp'});
+  const F=$('#dlg form'),up=()=>{const e=F.elements,n=pMoney(e.m.value),k=+e.k.value-e.c.value+1;$('#ih').textContent=n&&+e.c.value>0&&+e.k.value>0&&k>0?`Còn ${k} lần đóng, tổng ${vnd(n*k)}, tính cả hạn ${e.s.selectedOptions[0].text}.`:'Xem trên sao kê, ví dụ kỳ 2/6 thì nhập 2 và 6.'};F.oninput=up;up();
+}
+function payForm(cy,full){const r=rowOf(cy);
+  ask(full?'Đã đóng đủ':r.status==='open'?'Đóng trước hạn':'Đóng một phần',`<p>Hạn ${dmy(r.due)}, còn phải đóng ${vnd(r.remain)}.</p><div class="two">${fD(S.today,'Ngày đóng')}${fM(full?r.remain:0,'Số tiền đóng')}</div>`,'Ghi đã đóng',async f=>{const n=gM(f);await send('pay.add',{cycle:cy,date:gD(f),amount:n});return 'Đã ghi đóng '+vnd(n)});}
+function cardForm(c){
+  ask(c?'Cài đặt thẻ':'Thêm thẻ',`<label>Tên thẻ<input name="n" value="${c?esc(c.name):''}" maxlength="40" autocomplete="off"></label><div class="two"><label>Ngày sao kê<input name="s" value="${c?c.statementDay:''}" autocomplete="off"></label><label>Ngày hạn đóng<input name="u" value="${c?c.dueDay:''}" autocomplete="off"></label></div>${fM(c&&c.limit,'Hạn mức thẻ (không bắt buộc)')}
+   <p style="margin-top:12px">${c?'Đổi ngày sao kê thì mọi khoản cũ cũng được xếp lại theo ngày mới.':'Hạn đóng nhỏ hơn ngày sao kê thì tính là tháng sau.'}</p>`,c?'Lưu':'Thêm thẻ',async f=>{
+    if(f.m.value.trim())gM(f);
+    await api('card.save',{card:c?c.id:'',name:f.n.value,statementDay:gI(f,'s','Ngày sao kê'),dueDay:gI(f,'u','Ngày hạn đóng'),limit:pMoney(f.m.value)});
+    if(!c){cur=S.cards.length-1;view='rows';draw()}return 'Đã lưu thẻ'},false,c&&S.cards.length>1?`<span class="l"><button type="button" class="lnk del" data-a="carddel">Xóa thẻ này</button>${S.cards[0]!==c?'<button type="button" class="lnk" data-a="cardfirst">Đưa tab lên đầu</button>':''}</span>`:'');}
+function login(fresh){
+  document.body.classList.add('locked');$('#tabs').innerHTML='';if($('#dlg').open)$('#dlg').close();
+  $('#main').innerHTML='<form class="box login" id="login"><h1>Quản Lý Thẻ Visa</h1><p>'+(fresh?'Đặt mật khẩu mở app trên máy này, ít nhất 4 ký tự.':'Nhập mật khẩu để mở.')+'</p><label>Mật khẩu<input type="password" id="pw" autocomplete="off"></label><div class="err" role="alert"></div><button class="pri">'+(fresh?'Đặt mật khẩu':'Mở')+'</button></form>';
+  $('#pw').focus();
+  $('#login').onsubmit=async e=>{e.preventDefault();const b=$('#login button');b.disabled=true;
+    try{await api('unlock',{pass:$('#pw').value})}catch(x){b.disabled=false;$('#login .err').textContent=x.message;$('#pw').select()}};
+}
+// ---- Chi tiêu hàng tháng ----
+let fm='';
+const mAdd=(s,n)=>{let [y,m]=s.split('-').map(Number);m+=n-1;y+=Math.floor(m/12);return y+'-'+String((m%12+12)%12+1).padStart(2,'0')};
+const recs=()=>new Map(S.months.map(r=>[r.id+'|'+r.month,r]));
+function fxRows(m){const R=recs();return S.fixed.filter(f=>R.has(f.id+'|'+m)&&R.get(f.id+'|'+m).state==='paid'||f.start<=m&&(!f.ended||m<f.ended)).map(f=>{
+  const r=R.get(f.id+'|'+m)||{amount:f.amount,note:'',state:'',date:''},p=R.get(f.id+'|'+mAdd(m,-1));
+  return{...f,def:f.amount,...r,id:f.id,last:p&&p.state!=='skip'?p.amount:0}})}
+const fxDue=(x,m)=>{const [y,k]=m.split('-').map(Number);return x.day?m+'-'+String(Math.min(x.day,new Date(Date.UTC(y,k,0)).getUTCDate())).padStart(2,'0'):''};
+const fxLeft=(x,m)=>x.day&&!x.state?(Date.parse(fxDue(x,m))-Date.parse(S.today))/864e5:null;
+function fxTab(){const m=S.today.slice(0,7),n=fxRows(m).filter(x=>{const d=fxLeft(x,m);return d!==null&&d<=3}).length;
+  return `<button class="tab ${cur==='fixed'?'on':''}" role="tab" aria-selected="${cur==='fixed'}" data-a="tab" data-i="fixed">Chi tiêu hàng tháng${n?`<span class="dot">${n} khoản tới hạn</span>`:''}</button>`}
+function fxSum(){if(cur!=='fixed')return;const l=fxRows(fm).filter(x=>x.state!=='skip'),sum=a=>a.reduce((t,x)=>t+x.amount,0),paid=l.filter(x=>x.state==='paid'),un=l.filter(x=>!x.state),y=fm.slice(0,4);
+  $('#fsum').innerHTML=`<div><span>Tổng tháng này</span><b>${vnd(sum(l))}</b></div><div><span>Đã trả ${paid.length} khoản</span><b>${vnd(sum(paid))}</b></div><div><span>Chưa trả ${un.length} khoản</span><b>${vnd(sum(un))}</b></div><div><span>Đã trả cả năm ${y}</span><b>${vnd(sum(S.months.filter(r=>r.state==='paid'&&r.month.startsWith(y))))}</b></div>`}
+function drawFixed(focus){
+  if(!fm)fm=S.today.slice(0,7); const now=S.today.slice(0,7),l=fxRows(fm);
+  const st=x=>{if(x.state==='paid')return `<span class="chip ok">Đã trả ${dm(x.date)}</span>`;if(x.state==='skip')return '<span class="sub">Tháng này không có</span>';
+    const d=fxLeft(x,fm);return d===null?'<span class="sub">Chưa trả</span>':d<0?`<span class="chip bad">Trễ ${-d} ngày</span>`:d<=3?`<span class="chip warn">${d?`Còn ${d} ngày`:'Hôm nay'}</span>`:`<span class="sub">Đóng ngày ${dm(fxDue(x,fm))}</span>`};
+  $('#main').innerHTML=`<div class="mon"><button data-a="fxm" data-n="-1" aria-label="Tháng trước">${MOB?'‹':'Tháng trước'}</button><h1>Tháng ${fm.slice(5)}/${fm.slice(0,4)}</h1><button data-a="fxm" data-n="1" aria-label="Tháng sau">${MOB?'›':'Tháng sau'}</button>${fm!==now?'<button class="lnk" data-a="fxm" data-n="0">Về tháng này</button>':''}<span class="sp"></span><button class="pri" data-a="fxadd">Thêm khoản</button></div>
+<section class="box stats" id="fsum"></section>
+<section class="box panel">${l.length?`<div class="wrap"><table class="fx"><tr><th>Đã trả</th><th>Khoản</th><th class="r">Số tiền</th><th>Ghi chú</th><th>Trạng thái</th><th></th></tr>${l.map(x=>`<tr class="${x.state==='skip'?'dim':x.state}" data-fx="${x.id}"><td><input type="checkbox" data-fk="paid" id="fp${x.id}" aria-label="Đã trả ${esc(x.name)}" ${x.state==='paid'?'checked':''} ${x.state==='skip'?'disabled':''}></td><td><b>${esc(x.name)}</b></td><td class="r"><input class="m" ${MOB?'inputmode="numeric"':''} data-t="money" data-fk="v" id="fa${x.id}" aria-label="Số tiền ${esc(x.name)}" value="${x.amount?num(x.amount):''}" placeholder="${x.last?'T.trước '+num(x.last):'Nhập số tiền'}" autocomplete="off" ${x.state==='skip'?'disabled':''}></td><td><input class="n" data-fk="v" id="fn${x.id}" ${MOB?'placeholder="Ghi chú"':''} aria-label="Ghi chú ${esc(x.name)}" value="${esc(x.note)}" maxlength="200" autocomplete="off"></td><td class="nw">${st(x)}</td><td class="act">${x.state==='paid'?'':`<button class="lnk" data-a="fxskip" data-id="${x.id}">${x.state==='skip'?'Có lại':'Không có'}</button>`}<button class="lnk" data-a="fxedit" data-id="${x.id}">Sửa</button><button class="lnk del" data-a="fxend" data-id="${x.id}">Bỏ</button></td></tr>`).join('')}</table></div>`:'<div class="empty">Tháng này chưa có khoản nào. Bấm Thêm khoản để ghi.</div>'}</section>
+<footer>Sang tháng mới danh sách tự hiện lại, chưa đánh dấu. Tab này tách riêng, không cộng vào nợ thẻ. Quản Lý Thẻ Visa v1.5 by Duy Anh <button class="lnk" data-a="pass">Đổi mật khẩu</button></footer>`;
+  fxSum(); if(focus&&$('#'+focus))$('#'+focus).focus();
+}
+function fxSave(id,state,quiet){const x=fxRows(fm).find(x=>x.id===id),t=$('#fa'+id).value.trim(),n=t?pMoney(t):0;
+  if(t&&!n){toast('Số tiền chưa đúng, nhập kiểu 350k, 1tr5 hoặc 1.250.000.');return Promise.reject()}
+  return api('fixed.month',{id,cycle:fm,amount:n,name:$('#fn'+id).value,state:state??x.state},quiet)}
+document.addEventListener('change',async e=>{const k=e.target.dataset.fk;if(!k)return;const id=+e.target.closest('tr').dataset.fx,el=e.target;
+  try{await fxSave(id,k==='paid'?(el.checked?'paid':''):undefined,k==='v')}catch(x){if(k==='paid'){el.checked=!el.checked;$('#fa'+id).focus()}if(x)toast(x.message)}});
+function fxForm(x){ask(x?'Sửa khoản hàng tháng':'Thêm khoản hàng tháng',`<label>Tên khoản<input name="n" value="${x?esc(x.name):''}" maxlength="100" autocomplete="off"></label><div class="two">${fM(x&&x.def,'Số tiền mặc định')}<label>Ngày hay đóng<input name="u" inputmode="numeric" value="${x&&x.day||''}" placeholder="10" autocomplete="off"></label></div><p style="margin-top:12px">Hai ô dưới để trống cũng được. Có số tiền mặc định thì mỗi tháng tự điền sẵn, có ngày thì tool nhắc trước 3 ngày.</p>`,x?'Lưu':'Thêm',async f=>{
+  if(f.m.value.trim())gM(f);await api('fixed.save',{id:x?x.id:0,cycle:fm,name:f.n.value,amount:pMoney(f.m.value),dueDay:f.u.value.trim()?gI(f,'u','Ngày đóng'):0});return 'Đã lưu'})}
+const A={
+  tab(b){cur=b.dataset.i==='fixed'?'fixed':+b.dataset.i;view='rows';txCycle='';draw()}, view(b){view=b.dataset.v;draw()}, close(){$('#dlg').close()},
+  pay(b){payForm(b.dataset.c,false)}, payfull(b){payForm(b.dataset.c,true)},
+  bank(b){const r=rowOf(b.dataset.c);ask('Số sao kê ngân hàng',`<p>Dùng khi số ngân hàng báo khác số tool tính (${vnd(r.computed)}), ví dụ có phí, lãi hoặc khoản cũ chưa ghi. Số này thay cho số tool tính của kỳ hạn ${dmy(r.due)}, đã gồm cả trả góp. Để trống là dùng lại số tool tính.</p>${fM(r.bank||0,'Tổng dư nợ trên sao kê')}`,'Lưu',async f=>{await send('bank.set',{cycle:r.cycle,amount:f.m.value.trim()?gM(f):0});return 'Đã lưu số sao kê'})},
+  txedit(b){const t=C().txs.find(t=>t.id==b.dataset.id);ask('Sửa khoản chi',`<label>Nội dung<input name="n" value="${esc(t.note)}" maxlength="200" autocomplete="off"></label><div class="two">${fD(t.date,'Ngày cà')}${fM(Math.abs(t.amount))}</div><label class="chk" style="padding:4px 0"><input type="checkbox" name="r" ${t.amount<0?'checked':''}>Hoàn tiền</label>`,'Lưu',async f=>{const n=gM(f);await send('tx.save',{id:t.id,date:gD(f),name:f.n.value,amount:f.r.checked?-n:n});return 'Đã sửa'})},
+  txdel(b){const t=C().txs.find(t=>t.id==b.dataset.id);ask('Xóa khoản này?',`<p>${esc(t.note)}, ${vnd(t.amount)}, ngày ${dmy(t.date)}.</p>`,'Xóa',async()=>{await send('tx.delete',{id:t.id});return 'Đã xóa'},true)},
+  instadd(){instForm()}, instedit(b){instForm(C().insts.find(t=>t.id==b.dataset.id))},
+  instdel(b){const t=C().insts.find(t=>t.id==b.dataset.id);ask('Xóa món trả góp?',`<p>${esc(t.name)} sẽ bị bỏ khỏi mọi kỳ, kể cả kỳ đã qua. Nếu trả hết trước hạn thì dùng Tất toán.</p>`,'Xóa',async()=>{await send('inst.delete',{id:t.id});return 'Đã xóa'},true)},
+  settle(b){const t=C().insts.find(t=>t.id==b.dataset.id),o=rowOf(C().open);ask('Tất toán '+esc(t.name),`<p>Bỏ các tháng góp còn lại từ hạn ${dmy(o.due)} trở đi, và ghi một khoản chi hôm nay bằng số tiền tất toán. Sửa số tiền nếu ngân hàng có thu phí.</p>${fM(t.settle,'Số tiền tất toán')}`,'Tất toán',async f=>{await send('inst.settle',{id:t.id,amount:gM(f)});return 'Đã tất toán'})},
+  detail(b){const r=rowOf(b.dataset.c);
+    ask('Hạn đóng '+dmy(r.due),`<p>Cà từ ${dmy(r.from)} đến ${dmy(prev(r.close))}, chốt sao kê ${dmy(r.close)}</p><div class="list"><div><span>Chi tiêu</span><b>${vnd(r.spend)}</b></div>${r.parts.map(p=>`<div><span>${esc(p.name)} <span class="sub">tháng ${p.no}/${p.of}</span></span><b>${vnd(p.amount)}</b></div>`).join('')}${r.bank!==null?`<div><span>Số sao kê ngân hàng (đang dùng)</span><b>${vnd(r.bank)}</b></div>`:''}${r.credit?`<div><span>Dư kỳ trước chuyển sang</span><b>−${vnd(r.credit)}</b></div>`:''}${r.pays.map(p=>`<div><span>Đã đóng ${dmy(p.date)} <button type="button" class="lnk del" data-a="paydel" data-id="${p.id}">Xóa</button></span><b>−${vnd(p.amount)}</b></div>`).join('')}<div><span>Còn phải đóng</span><b>${vnd(r.remain)}</b></div></div>`,
+     r.remain>0?'Ghi đóng tiền':'Xong',async()=>{if(r.remain>0)setTimeout(()=>payForm(r.cycle,true))},false,`<button type="button" class="lnk l" data-a="bank" data-c="${r.cycle}">Nhập số sao kê</button>`)},
+  async paydel(b){try{await send('pay.delete',{id:+b.dataset.id});$('#dlg').close();toast('Đã xóa lần đóng tiền')}catch(x){toast(x.message)}},
+  card(){cardForm(C())},
+  z3(b){const i=b.parentElement.querySelector('input'),n=pMoney(i.value);if(n&&n<1e9){i.value=num(n*1000);i.dispatchEvent(new Event('input',{bubbles:true}))}i.focus()},
+  syncoff(){ask('Ngắt đồng bộ?','<p>Dữ liệu trên máy này và trên Drive vẫn còn, chỉ là không tự cập nhật qua lại nữa.</p>','Ngắt',async()=>{await api('sync.off',{});return 'Đã ngắt đồng bộ'},true)},
+  async cardfirst(){try{await send('card.first',{});cur=0;draw();$('#dlg').close()}catch(x){toast(x.message)}},
+  pass(){const p=(n,l)=>`<label>${l}<input type="password" name="${n}" autocomplete="off"></label>`;ask('Đổi mật khẩu',p('o','Mật khẩu hiện tại')+p('w','Mật khẩu mới')+p('v','Nhập lại mật khẩu mới'),'Đổi',async f=>{if(f.w.value!==f.v.value)throw Error('Hai lần nhập mật khẩu mới không giống nhau.');await api('pass.set',{pass:f.o.value,newPass:f.w.value});return 'Đã đổi mật khẩu'})},
+  fxm(b){fm=+b.dataset.n?mAdd(fm,+b.dataset.n):S.today.slice(0,7);draw()},
+  fxadd(){fxForm()}, fxedit(b){fxForm(fxRows(fm).find(x=>x.id==b.dataset.id))},
+  fxskip(b){const id=+b.dataset.id;fxSave(id,fxRows(fm).find(x=>x.id===id).state==='skip'?'':'skip').catch(x=>x&&toast(x.message))},
+  fxend(b){const x=fxRows(fm).find(x=>x.id==b.dataset.id);ask('Bỏ '+esc(x.name)+'?',`<p>Khoản này không hiện nữa từ tháng ${fm.slice(5)}/${fm.slice(0,4)} trở đi. Những lần đã trả vẫn giữ nguyên. Nếu chỉ tháng này không có thì dùng nút Không có.</p>`,'Bỏ khoản',async()=>{await api('fixed.end',{id:x.id,cycle:fm});return 'Đã bỏ'},true)},
+  carddel(){const c=C();ask('Xóa thẻ '+esc(c.name)+'?','<p>Toàn bộ chi tiêu, trả góp và lịch sử đóng tiền của thẻ này sẽ mất.</p>','Xóa thẻ',async()=>{await send('card.delete',{});return 'Đã xóa thẻ'},true)},
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b)});
+$('#addcard').onclick=()=>cardForm();
+$('#lock').onclick=()=>api('lock',{});
+$('#sync').onclick=()=>syncDlg();
+// Điện thoại: bảng xếp thành thẻ, mỗi ô ghi kèm tên cột.
+function lab(){if(!MOB)return;document.querySelectorAll('main table:not(.fx)').forEach(t=>{const h=[...t.querySelector('tr').children].map(x=>x.textContent);t.querySelectorAll('td').forEach(td=>td.dataset.l=h[td.cellIndex]||'')})}
+const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'vừa xong':m<60?m+' phút trước':m<1440?Math.floor(m/60)+' giờ trước':Math.floor(m/1440)+' ngày trước'};
+function syncBtn(){const y=S.sync,b=$('#sync');b.textContent=!y.on?'Đồng bộ':y.err?'Lỗi đồng bộ':'Đã đồng bộ';b.classList.toggle('sbad',!!(y.on&&y.err))}
+function syncDlg(){const y=S.sync,other=MOB?'PC':'iPhone';
+  if(y.on)return ask('Đồng bộ',`<p>${y.err?`<span style="color:var(--bad)">Lỗi: ${esc(y.err)}.</span> Dữ liệu vẫn lưu trên máy này và tự gửi lại sau.`:y.last?'Lần cuối: '+ago(y.last)+'.':'Đang nối.'}</p><p>Link dùng để nối ${other}:</p><label><input readonly value="${esc(y.url)}" onfocus="this.select()" aria-label="Link đồng bộ"></label>`,'Đồng bộ ngay',async()=>{await api('sync.now',{});return 'Đã đồng bộ'},false,'<button type="button" class="lnk del l" data-a="syncoff">Ngắt đồng bộ</button>');
+  ask('Nối đồng bộ',`<p>Nhập giống nhau trên PC và iPhone. Cách lấy link Apps Script nằm trong file hướng dẫn.</p><label>Link Apps Script<input name="u" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off"></label><label>Mật khẩu đồng bộ (ít nhất 8 ký tự)<input type="password" name="p" autocomplete="off"></label><p style="margin-top:12px">Dữ liệu được mã hóa bằng mật khẩu này trước khi lên Google Drive. Nên khác mật khẩu mở tool.</p>`,'Nối',async f=>{const b=$('#dlg .pri');b.disabled=true;b.textContent='Đang nối…';try{await api('sync.connect',{url:f.u.value,pass:f.p.value})}finally{b.disabled=false;b.textContent='Nối'}return 'Đã nối đồng bộ'})}
+// Máy kia gửi dữ liệu mới thì tự vẽ lại, trừ lúc đang nhập dở.
+let busy=false;
+setInterval(async()=>{if(!S||busy)return;busy=true;try{const g=await raw('gen',{});if(!g.locked&&S&&(g.gen!==S.sync.gen||g.err!==S.sync.err||g.on!==S.sync.on)){const a=document.activeElement;if(!$('#dlg').open&&!(a&&a.dataset&&a.dataset.fk)&&!(MOB&&a&&a.tagName==='INPUT'))await api('state')}else if(S&&!g.locked)S.sync.last=g.last}catch(e){}busy=false},3000);
+window.addEventListener('focus',()=>S&&raw('sync.kick',{}).catch(()=>{}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S)raw('sync.kick',{}).catch(()=>{})});
+// Để tool mở qua đêm thì tự cập nhật khi quay lại cửa sổ.
+const load=()=>api('state').catch(e=>$('#main').innerHTML='<div class="empty">Không đọc được dữ liệu: '+esc(e.message)+'</div>');
+window.addEventListener('focus',()=>{const n=new Date(),t=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');if(S&&S.today!==t&&!$('#dlg').open&&!$('#qa')?.value)load()});
+load();
+</script></body></html>
