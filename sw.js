@@ -1,5 +1,5 @@
 // Mở được khi mất mạng: hiện bản đã lưu ngay, tải ngầm bản mới cho lần mở sau.
-const C = 'qltv-7db11a39c3', F = ['./', 'core.js', 'mobile.css', 'manifest.webmanifest', 'icon-180.png'];
+const C = 'qltv-54a516f185', F = ['./', 'core.js', 'mobile.css', 'manifest.webmanifest', 'icon-180.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(F.map(f => new Request(f, { cache: 'reload' }))))) });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('message', () => {});

@@ -37,7 +37,7 @@ main{max-width:1240px;margin:0 auto;padding:18px 22px 40px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0}
 .stats div{padding:12px 24px;border-left:1px solid var(--line)}.stats div:first-child{border:0}
 .stats span{display:block;color:var(--mut);font-size:14px}.stats b{font-size:19px}
-.entry{padding:16px 24px}.entry form{display:grid;grid-template-columns:140px 1fr 190px auto auto;gap:10px;align-items:end}
+.entry{padding:16px 24px}.top+.entry{margin-top:14px}.entry form{display:grid;grid-template-columns:140px 1fr 190px auto auto;gap:10px;align-items:end}
 label{font-size:14px;color:var(--mut);display:block}label input,label select{margin-top:3px;color:var(--ink);font-size:15px}
 .chk{display:flex;align-items:center;gap:7px;padding-bottom:9px;white-space:nowrap}.chk input{width:17px;height:17px;margin:0}
 .hint{margin-top:9px;color:var(--mut);font-size:14px;min-height:20px}.hint b{color:var(--ink)}
@@ -160,12 +160,6 @@ function draw(){
   ${next&&next.inst?`<div class="sub" style="margin-top:10px">Kỳ sau nữa (hạn ${dmy(next.due)}) đã có sẵn ${vnd(next.inst)} trả góp.</div>`:''}
  </section>
 </div>
-<section class="box stats">
- <div><span>Tổng nợ (gồm trả góp còn lại)</span><b>${vnd(c.debt)}</b></div>
- <div><span>Đã cà năm ${S.today.slice(0,4)}</span><b>${vnd(c.spendYear)}</b></div>
- <div><span>Đã cà từ trước tới nay</span><b>${vnd(c.spendAll)}</b></div>
- <div><span>Hạn mức còn lại</span>${c.limit?`<b>${vnd(c.limit-c.debt)}</b>`:'<button class="lnk" style="padding:3px 0" data-a="card">Nhập hạn mức thẻ</button>'}</div>
-</section>
 <section class="box entry"><form id="quick">
  <label>Ngày cà<input id="qd" ${dType} data-t="date" value="${fDate(S.today)}" autocomplete="off"></label>
  <label>Nội dung<input id="qn" placeholder="Siêu thị, đổ xăng…" autocomplete="off" maxlength="200"></label>
@@ -175,7 +169,7 @@ function draw(){
 <nav class="seg">${[['rows','Các kỳ đóng tiền'],['tx','Chi tiêu'],['inst','Trả góp']].map(([k,t])=>`<button class="${view===k?'on':''}" data-a="view" data-v="${k}">${t}</button>`).join('')}
  <span style="flex:1"></span><button data-a="card" style="font-weight:400;font-size:15px">Cài đặt thẻ</button></nav>
 <section class="box panel">${{tx:vTx,inst:vInst,rows:vRows}[view]()}</section>
-<footer>${esc(c.name)}: sao kê ngày ${c.statementDay}, hạn đóng ngày ${c.dueDay}${c.dueDay<c.statementDay?' tháng sau':''}. Quản Lý Thẻ Visa v1.5 by Duy Anh <button class="lnk" data-a="pass">Đổi mật khẩu</button></footer>`;
+<footer>${esc(c.name)}: sao kê ngày ${c.statementDay}, hạn đóng ngày ${c.dueDay}${c.dueDay<c.statementDay?' tháng sau':''}. Quản Lý Thẻ Visa v1.6 by Duy Anh <button class="lnk" data-a="pass">Đổi mật khẩu</button></footer>`;
   if(keep){[$('#qd').value,$('#qn').value,$('#qa').value,$('#qr').checked]=keep}
   lab(); hint(); if(hadFocus&&$('#'+hadFocus))$('#'+hadFocus).focus();
 }
@@ -242,10 +236,9 @@ function instForm(i){
 function payForm(cy,full){const r=rowOf(cy);
   ask(full?'Đã đóng đủ':r.status==='open'?'Đóng trước hạn':'Đóng một phần',`<p>Hạn ${dmy(r.due)}, còn phải đóng ${vnd(r.remain)}.</p><div class="two">${fD(S.today,'Ngày đóng')}${fM(full?r.remain:0,'Số tiền đóng')}</div>`,'Ghi đã đóng',async f=>{const n=gM(f);await send('pay.add',{cycle:cy,date:gD(f),amount:n});return 'Đã ghi đóng '+vnd(n)});}
 function cardForm(c){
-  ask(c?'Cài đặt thẻ':'Thêm thẻ',`<label>Tên thẻ<input name="n" value="${c?esc(c.name):''}" maxlength="40" autocomplete="off"></label><div class="two"><label>Ngày sao kê<input name="s" value="${c?c.statementDay:''}" autocomplete="off"></label><label>Ngày hạn đóng<input name="u" value="${c?c.dueDay:''}" autocomplete="off"></label></div>${fM(c&&c.limit,'Hạn mức thẻ (không bắt buộc)')}
+  ask(c?'Cài đặt thẻ':'Thêm thẻ',`<label>Tên thẻ<input name="n" value="${c?esc(c.name):''}" maxlength="40" autocomplete="off"></label><div class="two"><label>Ngày sao kê<input name="s" value="${c?c.statementDay:''}" autocomplete="off"></label><label>Ngày hạn đóng<input name="u" value="${c?c.dueDay:''}" autocomplete="off"></label></div>
    <p style="margin-top:12px">${c?'Đổi ngày sao kê thì mọi khoản cũ cũng được xếp lại theo ngày mới.':'Hạn đóng nhỏ hơn ngày sao kê thì tính là tháng sau.'}</p>`,c?'Lưu':'Thêm thẻ',async f=>{
-    if(f.m.value.trim())gM(f);
-    await api('card.save',{card:c?c.id:'',name:f.n.value,statementDay:gI(f,'s','Ngày sao kê'),dueDay:gI(f,'u','Ngày hạn đóng'),limit:pMoney(f.m.value)});
+    await api('card.save',{card:c?c.id:'',name:f.n.value,statementDay:gI(f,'s','Ngày sao kê'),dueDay:gI(f,'u','Ngày hạn đóng'),limit:c?c.limit:0});
     if(!c){cur=S.cards.length-1;view='rows';draw()}return 'Đã lưu thẻ'},false,c&&S.cards.length>1?`<span class="l"><button type="button" class="lnk del" data-a="carddel">Xóa thẻ này</button>${S.cards[0]!==c?'<button type="button" class="lnk" data-a="cardfirst">Đưa tab lên đầu</button>':''}</span>`:'');}
 function login(fresh){
   document.body.classList.add('locked');$('#tabs').innerHTML='';if($('#dlg').open)$('#dlg').close();
@@ -274,7 +267,7 @@ function drawFixed(focus){
   $('#main').innerHTML=`<div class="mon"><button data-a="fxm" data-n="-1" aria-label="Tháng trước">${MOB?'‹':'Tháng trước'}</button><h1>Tháng ${fm.slice(5)}/${fm.slice(0,4)}</h1><button data-a="fxm" data-n="1" aria-label="Tháng sau">${MOB?'›':'Tháng sau'}</button>${fm!==now?'<button class="lnk" data-a="fxm" data-n="0">Về tháng này</button>':''}<span class="sp"></span><button class="pri" data-a="fxadd">Thêm khoản</button></div>
 <section class="box stats" id="fsum"></section>
 <section class="box panel">${l.length?`<div class="wrap"><table class="fx"><tr><th>Đã trả</th><th>Khoản</th><th class="r">Số tiền</th><th>Ghi chú</th><th>Trạng thái</th><th></th></tr>${l.map(x=>`<tr class="${x.state==='skip'?'dim':x.state}" data-fx="${x.id}"><td><input type="checkbox" data-fk="paid" id="fp${x.id}" aria-label="Đã trả ${esc(x.name)}" ${x.state==='paid'?'checked':''} ${x.state==='skip'?'disabled':''}></td><td><b>${esc(x.name)}</b></td><td class="r"><input class="m" ${MOB?'inputmode="numeric"':''} data-t="money" data-fk="v" id="fa${x.id}" aria-label="Số tiền ${esc(x.name)}" value="${x.amount?num(x.amount):''}" placeholder="${x.last?'T.trước '+num(x.last):'Nhập số tiền'}" autocomplete="off" ${x.state==='skip'?'disabled':''}></td><td><input class="n" data-fk="v" id="fn${x.id}" ${MOB?'placeholder="Ghi chú"':''} aria-label="Ghi chú ${esc(x.name)}" value="${esc(x.note)}" maxlength="200" autocomplete="off"></td><td class="nw">${st(x)}</td><td class="act">${x.state==='paid'?'':`<button class="lnk" data-a="fxskip" data-id="${x.id}">${x.state==='skip'?'Có lại':'Không có'}</button>`}<button class="lnk" data-a="fxedit" data-id="${x.id}">Sửa</button><button class="lnk del" data-a="fxend" data-id="${x.id}">Bỏ</button></td></tr>`).join('')}</table></div>`:'<div class="empty">Tháng này chưa có khoản nào. Bấm Thêm khoản để ghi.</div>'}</section>
-<footer>Sang tháng mới danh sách tự hiện lại, chưa đánh dấu. Tab này tách riêng, không cộng vào nợ thẻ. Quản Lý Thẻ Visa v1.5 by Duy Anh <button class="lnk" data-a="pass">Đổi mật khẩu</button></footer>`;
+<footer>Sang tháng mới danh sách tự hiện lại, chưa đánh dấu. Tab này tách riêng, không cộng vào nợ thẻ. Quản Lý Thẻ Visa v1.6 by Duy Anh <button class="lnk" data-a="pass">Đổi mật khẩu</button></footer>`;
   fxSum(); if(focus&&$('#'+focus))$('#'+focus).focus();
 }
 function fxSave(id,state,quiet){const x=fxRows(fm).find(x=>x.id===id),t=$('#fa'+id).value.trim(),n=t?pMoney(t):0;

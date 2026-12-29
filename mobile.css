@@ -11,7 +11,7 @@ header .tabs{order:9;flex:1 0 100%;scrollbar-width:none;margin:0 -12px;padding:0
 .add{padding:6px 10px;font-size:15px}#addcard{margin-right:auto;padding-left:2px}
 .tab{padding:9px 15px;flex:none}
 main{padding:12px 12px calc(30px + env(safe-area-inset-bottom))}
-main{display:flex;flex-direction:column}main>*{min-width:0}.top{display:contents}.hero{order:1;margin-bottom:10px}.entry{order:2;margin-bottom:10px}.now{order:3}.stats{order:4}main>.seg{order:5}main>.panel{order:6}main>footer{order:7}.mon{order:0}
+main{display:flex;flex-direction:column}main>*{min-width:0}.top{display:contents}.top+.entry{margin-top:0}.hero{order:1;margin-bottom:10px}.entry{order:2;margin-bottom:10px}.now{order:3}.stats{order:4}main>.seg{order:5}main>.panel{order:6}main>footer{order:7}.mon{order:0}
 body.locked{background:var(--navy)}.login{width:100%}.hero,.now{padding:16px}.big{font-size:36px}.mid{font-size:26px}
 .acts button{flex:1 1 auto}
 .stats{margin:10px 0}.stats div{padding:10px 16px}.stats div:nth-child(odd){border-left:0}.stats b{font-size:17px}
